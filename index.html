@@ -221,5 +221,105 @@ addEventListener("popstate",function(){if(last!==location.hash){last=location.ha
 setInterval(function(){if(last!==location.hash){last=location.hash;dispatchEvent(new Event("hashchange"))}},300);
 })();
 </script>
+<style id="poster">
+/* ===== poster look: navy-purple-orange night, gold frame, desert camp ===== */
+:root,:root[data-theme="dark"],:root[data-theme="light"],:root:not([data-theme="light"]){--bg:#120f2e;--card:#271b4d;--fg:#fbf0d8;--muted:#d6c6b0;--accent:#ecc46a;--line:#6a4a78;--ft:#090a26;--fb:#2b1235;color-scheme:dark}
+body{background:radial-gradient(ellipse 100% 45% at 50% 100%,rgba(240,130,50,.55),rgba(240,130,50,0) 70%),linear-gradient(#060a22 0%,#130e3a 38%,#3a1b52 62%,#7a2f48 82%,#c8602c 100%) fixed;background-color:#120f2e}
+#app{background:rgba(18,12,46,.84);padding-bottom:36px}
+.pick:hover{background:#3a2a6a}
+.view .bayt:first-of-type::before,.view .bayt:first-of-type::after{background:#1b1340}
+#sky i:nth-of-type(8n){width:3px;height:3px;box-shadow:0 0 7px 1px #fff9}
+main{padding-left:30px;padding-right:30px}
+@media (max-width:600px){main{padding-left:26px;padding-right:26px}}
+/* scene */
+.scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.scene .moon{position:absolute;top:46px;left:52px;width:56px;height:56px;border-radius:50%;box-shadow:-20px 14px 0 0 #ffe9b0;filter:drop-shadow(0 0 20px #ffd980aa)}
+#sky .scene>svg,#splash .scene>svg{position:absolute;height:auto;overflow:visible}
+#sky .scene>svg.dn,#splash .scene>svg.dn{left:0;bottom:0;width:100%;height:13vh;min-height:84px}
+#sky .scene>svg.lf,#splash .scene>svg.lf{left:0;bottom:14px;width:min(56vw,340px)}
+#sky .scene>svg.rt,#splash .scene>svg.rt{right:0;bottom:14px;width:min(34vw,210px)}
+.fl,.fl2{transform-origin:50% 100%;transform-box:fill-box;animation:fk 1.3s ease-in-out infinite}
+.fl2{animation-duration:1.7s}
+@keyframes fk{50%{transform:scale(1.1,.9)}}
+#splash>.scene{position:absolute}
+#splash{background:radial-gradient(ellipse 100% 55% at 50% 100%,#e0782f 0%,#8a3340 35%,rgba(58,27,82,0) 75%),linear-gradient(#060a22,#150f3d 42%,#3a1b52 72%,#6a2a4a)}
+#splash .quill{width:84px;animation:rise 1.6s .65s ease-out both}
+#splash .quill svg{display:block;width:100%}
+/* home quill + book instead of swords */
+.swords{display:none}
+#app.home::before{display:block;content:"";height:84px;margin-bottom:8px;background:var(--quill) center/contain no-repeat}
+/* gold frame */
+#frame{position:fixed;inset:10px;z-index:101;pointer-events:none;border:1.5px solid #e8bd62;border-radius:16px;box-shadow:0 0 0 14px #0a0a24}
+#frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(232,189,98,.5);border-radius:11px}
+.fc{position:absolute;width:92px;height:92px}
+.fc svg,.fm svg{display:block;width:100%;height:100%}
+.fc.tl{left:-4px;top:-4px}.fc.tr{right:-4px;top:-4px;transform:scaleX(-1)}
+.fc.bl{left:-4px;bottom:-4px;transform:scaleY(-1)}.fc.br{right:-4px;bottom:-4px;transform:scale(-1,-1)}
+.fm{position:absolute;left:50%;width:120px;height:36px;margin-left:-60px}
+.fm.t{top:-18px;--bgc:var(--ft)}.fm.b{bottom:-18px;transform:scaleY(-1);--bgc:var(--fb)}
+@media (max-width:600px){#frame{inset:7px;box-shadow:0 0 0 12px #0a0a24}.fc{width:66px;height:66px}.fm{width:92px;margin-left:-46px}.scene .moon{top:62px;left:34px;width:38px;height:38px;box-shadow:-14px 10px 0 0 #ffe9b0}}
+</style>
+<script>
+(function(){
+var G="#e8bd62";
+function leaf(d){return d}
+var CR='<svg viewBox="0 0 92 92" fill="none" stroke="'+G+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
++'<path d="M16 80V44C16 28 28 16 44 16H80" stroke-width="2.2"/>'
++'<path d="M28 80V50C28 38 38 28 50 28H80" opacity=".55"/>'
++'<path d="M34 34C34 26 42 22 48 26C54 30 51 38 44 38C40 38 39 33 43 32"/>'
++'<path d="M22 54C14 54 10 62 14 68"/><path d="M54 22C54 14 62 10 68 14"/>'
++'<circle cx="16" cy="16" r="3.4" fill="'+G+'"/>'
++'<path d="M16 62q-6-8 0-16q6 8 0 16zM62 16q-8-6-16 0q8 6 16 0z" fill="'+G+'" stroke="none"/>'
++'<circle cx="8" cy="52" r="1.8" fill="'+G+'" stroke="none"/><circle cx="52" cy="8" r="1.8" fill="'+G+'" stroke="none"/>'
++'</svg>';
+var MD='<svg viewBox="0 0 120 36" fill="none" stroke="'+G+'" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">'
++'<rect x="26" y="2" width="68" height="32" style="fill:var(--bgc);stroke:none"/>'
++'<path d="M60 4L74 18L60 32L46 18Z" style="fill:var(--bgc)"/>'
++'<path d="M60 10L67 18L60 26L53 18Z" fill="'+G+'"/>'
++'<path d="M6 18H40M80 18H114" opacity=".8"/>'
++'<circle cx="40" cy="18" r="2.6" fill="'+G+'"/><circle cx="80" cy="18" r="2.6" fill="'+G+'"/>'
++'<path d="M30 18q-8-9-16 0q8 9 16 0zM90 18q8-9 16 0q-8 9-16 0z" opacity=".9"/>'
++'</svg>';
+var fr=document.createElement("div");fr.id="frame";fr.setAttribute("aria-hidden","true");
+fr.innerHTML=["tl","tr","bl","br"].map(function(c){return '<div class="fc '+c+'">'+CR+'</div>'}).join("")+'<div class="fm t">'+MD+'</div><div class="fm b">'+MD+'</div>';
+document.body.appendChild(fr);
+/* feather + book */
+var Q='<svg viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0f4a3a"/><stop offset="1" stop-color="#3fb98a"/></linearGradient></defs>'
++'<path d="M12 60Q36 50 60 60V76Q36 66 12 76Z" fill="#1b1340" stroke="'+G+'" stroke-width="2" stroke-linejoin="round"/>'
++'<path d="M108 60Q84 50 60 60V76Q84 66 108 76Z" fill="#241a4d" stroke="'+G+'" stroke-width="2" stroke-linejoin="round"/>'
++'<path d="M22 64Q36 59 52 65M22 70Q36 65 52 71M98 64Q84 59 68 65M98 70Q84 65 68 71" stroke="'+G+'" stroke-width="1" opacity=".55" fill="none"/>'
++'<path d="M58 60C58 32 76 12 102 6C100 30 86 52 62 62Z" fill="url(#qg)" stroke="'+G+'" stroke-width="1.4" stroke-linejoin="round"/>'
++'<path d="M60 62L100 8M72 40L88 38M68 48L82 48M78 30L94 26" stroke="'+G+'" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>';
+var qs=Q.replace('id="qg"','id="qh"').replace('url(#qg)','url(#qh)');
+document.documentElement.style.setProperty("--quill",'url("data:image/svg+xml,'+encodeURIComponent(qs.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))+'")');
+/* desert camp */
+var DUNE='<svg class="dn" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64Q150 20 320 54T660 46T980 58T1200 32V120H0Z" fill="#3d1c43" stroke="#e0782f" stroke-opacity=".5" stroke-width="2"/><path d="M0 94Q200 58 420 88T820 82T1200 74V120H0Z" fill="#2b1235"/></svg>';
+var LF='<svg class="lf" viewBox="0 0 320 200" aria-hidden="true">'
++'<g fill="none" stroke="#0c0614" stroke-linecap="round"><path d="M30 200C32 160 38 120 46 78" stroke-width="6"/>'
++'<g stroke-width="3.2"><path d="M46 78C30 62 14 64 4 76"/><path d="M46 78C36 56 22 50 8 54"/><path d="M46 78C50 56 64 46 80 48"/><path d="M46 78C58 66 74 64 88 74"/><path d="M46 78C40 62 44 48 52 40"/></g>'
++'<path d="M86 200C86 176 90 150 98 120" stroke-width="4.5"/><g stroke-width="2.6"><path d="M98 120C86 108 74 110 66 120"/><path d="M98 120C94 102 104 92 116 90"/><path d="M98 120C110 110 122 112 130 122"/><path d="M98 120C88 104 84 96 88 88"/></g></g>'
++'<path d="M118 200L140 128Q170 112 196 120Q226 112 252 130L272 200Z" fill="#120a1a"/>'
++'<path d="M170 200L178 144Q196 138 212 144L222 200Z" fill="#f2a03d"/><path d="M182 200L186 152Q196 148 206 152L210 200Z" fill="#ffd27a" opacity=".65"/>'
++'<path d="M118 195H272" stroke="'+G+'" stroke-width="2" stroke-dasharray="3 5" opacity=".6"/><path d="M196 120V104M140 128l-8-12M252 130l8-12" stroke="#120a1a" stroke-width="3"/>'
++'<path d="M300 200V120" stroke="#120a1a" stroke-width="3"/><circle cx="300" cy="126" r="24" fill="#ffb347" opacity=".12"/>'
++'<path d="M294 114h12l3 6v14h-18v-14z" fill="#ffcf66" stroke="'+G+'" stroke-width="1.5"/><path d="M296 114q4-9 8 0" stroke="'+G+'" fill="none" stroke-width="1.5"/>'
++'<circle cx="247" cy="186" r="28" fill="#ff9a3c" opacity=".12"/><path d="M232 198L262 190M262 198L232 190" stroke="#2a1208" stroke-width="5" stroke-linecap="round"/>'
++'<g class="fl"><path d="M247 192C238 180 246 172 247 160C256 172 258 182 247 192Z" fill="#ff8a2a"/><path d="M247 192C242 184 247 180 247 172C252 180 252 186 247 192Z" fill="#ffd966"/></g></svg>';
+var RT='<svg class="rt" viewBox="0 0 200 150" aria-hidden="true">'
++'<g fill="none" stroke="#0c0614" stroke-linecap="round"><path d="M168 150C166 124 170 98 176 70" stroke-width="5"/><g stroke-width="2.8"><path d="M176 70C164 56 150 56 140 66"/><path d="M176 70C170 52 182 42 194 40"/><path d="M176 70C188 58 200 60 206 70"/><path d="M176 70C164 60 160 50 164 42"/></g></g>'
++'<path d="M48 150L62 100Q84 90 104 96Q124 90 140 104L152 150Z" fill="#120a1a"/><path d="M88 150L92 112Q104 108 114 112L120 150Z" fill="#f2a03d"/><path d="M98 150L99 120Q104 117 108 120L110 150Z" fill="#ffd27a" opacity=".6"/>'
++'<path d="M48 146H152" stroke="'+G+'" stroke-dasharray="3 5" opacity=".6"/>'
++'<circle cx="26" cy="140" r="20" fill="#ff9a3c" opacity=".12"/><path d="M14 148L38 142M38 148L14 142" stroke="#2a1208" stroke-width="4" stroke-linecap="round"/>'
++'<g class="fl2"><path d="M26 144C20 136 26 130 26 122C32 130 34 138 26 144Z" fill="#ff8a2a"/><path d="M26 144C23 138 26 135 26 130C29 135 30 140 26 144Z" fill="#ffd966"/></g></svg>';
+function mk(){var d=document.createElement("div");d.className="scene";d.innerHTML='<div class="moon"></div>'+DUNE+LF+RT;return d}
+var sky=document.getElementById("sky");
+if(sky){var om=sky.querySelector(".moon");if(om)om.remove();
+ Array.prototype.slice.call(sky.children).forEach(function(c){if(c.tagName.toLowerCase()==="svg")c.remove()});
+ sky.insertBefore(mk(),sky.firstChild)}
+var sp=document.getElementById("splash");
+if(sp){sp.insertBefore(mk(),sp.children[1]||null);
+ var sb=sp.querySelector(".sub");if(sb)sb.insertAdjacentHTML("afterend",'<div class="quill">'+Q+'</div>')}
+})();
+</script>
 </body>
 </html>
